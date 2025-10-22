@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+<h2>Editar rol</h2>
+<form action="/roles/<%= role.id %>/update" method="post">
+  <div>
+    <label>Nombre del rol
+      <input name="nombre" value="<%= role.nombre %>" />
+    </label>
+  </div>
+  <h3>Permisos</h3>
+  <% permisos.forEach(p=>{ %>
+    <div>
+      <label>
+        <input type="checkbox" name="permisos" value="<%= p.id %>" <%= assignedIds.includes(p.id) ? 'checked' : '' %> />
+        <%= p.nombre %>
+      </label>
+    </div>
+  <% }) %>
+  <button class="btn" type="submit">Guardar</button>
+</form>
+<%- include('../partials/footer') %>

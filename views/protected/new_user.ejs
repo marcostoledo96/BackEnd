@@ -1,0 +1,11 @@
+<%- include('../partials/header') %>
+<h2>Crear usuario (ruta protegida)</h2>
+<% if (error) { %><div class="error"><%= error %></div><% } %>
+<form action="/protected/create_user" method="post">
+  <label>Nombre <input name="nombre" required/></label>
+  <label>Role ID <input name="role_id" type="number"/></label>
+  <label>UID (simula header X-User-Id) <input name="uid" type="number" placeholder="1 para admin"/></label>
+  <button class="btn" type="submit">Crear</button>
+</form>
+<p>Nota: Puede enviar <code>uid</code> en el formulario o <code>?uid=1</code> en la URL si no puede setear el header <code>X-User-Id</code> desde el navegador. En herramientas como Postman use el header directamente.</p>
+<%- include('../partials/footer') %>

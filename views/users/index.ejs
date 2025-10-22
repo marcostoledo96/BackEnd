@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<h2>Usuarios</h2>
+<p><a class="btn" href="/users/new">Crear usuario</a></p>
+<table>
+  <tr><th>ID</th><th>Nombre</th><th>Rol</th><th>Acciones</th></tr>
+  <% users.forEach(u=>{ %>
+    <tr>
+      <td><%= u.id %></td>
+      <td><%= u.nombre %></td>
+      <td><%= u.role_nombre || '—' %></td>
+      <td>
+        <a class="btn" href="/users/<%= u.id %>">Ver</a>
+        <a class="btn" href="/users/<%= u.id %>/edit">Editar</a>
+        <form action="/protected/delete_user/<%= u.id %>" method="post" style="display:inline" onsubmit="return confirm('¿Eliminar usuario <%= u.nombre %>?');">
+          <button class="btn btn-danger" type="submit">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+<%- include('../partials/footer') %>

@@ -1,0 +1,8 @@
+<%- include('../partials/header') %>
+<h2>Crear permiso</h2>
+<% if (error) { %><div class="error"><%= error %></div><% } %>
+<form action="/permisos/create" method="post">
+  <label>Nombre <input name="nombre" required/></label>
+  <button class="btn" type="submit">Crear</button>
+</form>
+<%- include('../partials/footer') %>

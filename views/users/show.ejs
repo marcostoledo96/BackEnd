@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+<h2>Usuario: <%= user.nombre %></h2>
+<p>Rol: <%= user.role_nombre || '—' %></p>
+<h3>Permisos de su rol</h3>
+<ul>
+  <% if (permisos.length===0) { %>
+    <li>No tiene permisos asignados</li>
+  <% } %>
+  <% permisos.forEach(p=>{ %>
+    <li><%= p.nombre %></li>
+  <% }) %>
+</ul>
+<%- include('../partials/footer') %>

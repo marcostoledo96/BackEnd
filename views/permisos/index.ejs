@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+<h2>Permisos</h2>
+<a class="btn" href="/permisos/new">Crear permiso</a>
+<table>
+  <tr><th>ID</th><th>Nombre</th><th>Acciones</th></tr>
+  <% permisos.forEach(p=>{ %>
+    <tr>
+      <td><%= p.id %></td>
+      <td><%= p.nombre %></td>
+      <td>
+        <a class="btn" href="/permisos/<%= p.id %>/edit">Editar</a>
+        <form action="/permisos/<%= p.id %>/delete" method="post" style="display:inline">
+          <button class="btn btn-danger" type="submit">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+<%- include('../partials/footer') %>

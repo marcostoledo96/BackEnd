@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<h2>Editar usuario</h2>
+<% if (error) { %><div class="error"><%= error %></div><% } %>
+<form action="/users/<%= user.id %>/update" method="post">
+  <div>
+    <label>Nombre
+      <input name="nombre" value="<%= user.nombre %>" required />
+    </label>
+  </div>
+  <div>
+    <label>Rol
+      <select name="role_id">
+        <option value="">-- Sin rol --</option>
+        <% roles.forEach(r=>{ %>
+          <option value="<%= r.id %>" <%= user.role_id === r.id ? 'selected' : '' %>><%= r.nombre %></option>
+        <% }) %>
+      </select>
+    </label>
+  </div>
+  <button class="btn" type="submit">Guardar</button>
+</form>
+<%- include('../partials/footer') %>
